@@ -1,0 +1,7 @@
+dataset,batch_id,total,accepted,rejected,duplicate,late_update_proxy,silver_rows,count_reconciled,unique,financial_reconciled
+clinics,schema_evolution,12,12,0,0,0,12,True,True,True
+patients,schema_evolution,5100,5000,0,100,100,5000,True,True,True
+appointments,schema_evolution,16285,15985,0,300,300,15985,True,True,True
+visits,schema_evolution,11000,11000,0,0,0,11000,True,True,True
+billing,schema_evolution,6150,6000,0,150,150,6000,True,True,True
+payments,schema_evolution,6000,6000,0,0,0,6000,True,True,True

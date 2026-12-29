@@ -1,0 +1,13 @@
+dataset,layer,mode
+clinics,bronze,REPLAY_VERIFIED
+clinics,silver,REPLAY_VERIFIED
+patients,bronze,REPLAY_VERIFIED
+patients,silver,REPLAY_VERIFIED
+appointments,bronze,REPLAY_VERIFIED
+appointments,silver,REPLAY_VERIFIED
+visits,bronze,REPLAY_VERIFIED
+visits,silver,REPLAY_VERIFIED
+billing,bronze,REPLAY_VERIFIED
+billing,silver,REPLAY_VERIFIED
+payments,bronze,REPLAY_VERIFIED
+payments,silver,REPLAY_VERIFIED

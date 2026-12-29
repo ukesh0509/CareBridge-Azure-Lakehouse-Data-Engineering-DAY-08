@@ -1,0 +1,8 @@
+dataset,rows,mode
+dim_clinics,12,REPLAY_VERIFIED
+dim_patients,5000,REPLAY_VERIFIED
+fact_appointments,15985,REPLAY_VERIFIED
+fact_visits,11000,REPLAY_VERIFIED
+fact_billing,6000,REPLAY_VERIFIED
+fact_payments,6000,REPLAY_VERIFIED
+billing_reconciliation,6000,REPLAY_VERIFIED

@@ -1,0 +1,12 @@
+test_bad_width_blocked (__main__.ContractTests.test_bad_width_blocked) ... ok
+test_contract_counts (__main__.ContractTests.test_contract_counts) ... ok
+test_corrected_withdrawal_cascade_and_arithmetic (__main__.ContractTests.test_corrected_withdrawal_cascade_and_arithmetic) ... ok
+test_destination_protection (__main__.ContractTests.test_destination_protection) ... ok
+test_existing_correction_protected (__main__.ContractTests.test_existing_correction_protected) ... ok
+test_optional_evolution_explicit (__main__.ContractTests.test_optional_evolution_explicit) ... ok
+test_renamed_field_blocked (__main__.ContractTests.test_renamed_field_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.024s
+
+OK
