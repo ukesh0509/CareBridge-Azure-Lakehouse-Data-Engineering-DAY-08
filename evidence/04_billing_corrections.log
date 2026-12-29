@@ -1,0 +1,39 @@
+CMD: python -m src.billing_corrections
+EXIT_CODE: 0
+
+{
+  "raw_billing_rows": 6150,
+  "unique_valid_bills": 5995,
+  "quarantined_bills": 5,
+  "adjusted_bills_count": 150,
+  "raw_sum_gross_inflated": "27406116.57",
+  "raw_sum_net_inflated": "24551508.67",
+  "naive_valid_double_counted_net": "24552008.67",
+  "valid_original_gross_total": "26643914.99",
+  "valid_original_net_total": "23999938.62",
+  "valid_corrected_gross_total": "26643914.99",
+  "valid_corrected_discount_total": "2748414.06",
+  "valid_corrected_net_total": "23895500.93",
+  "late_adjustment_net_delta": "-104437.69",
+  "double_counting_prevented_amount": "656507.74",
+  "total_paid_success_valid_bills": "19747987.12",
+  "net_uncollected_variance": "4147513.81",
+  "recon_status_before": {
+    "MATCHED_FULL": 4328,
+    "OVERPAID": 193,
+    "PARTIALLY_PAID": 775,
+    "QUARANTINED_NEG_NET": 5,
+    "UNPAID_FAILED": 279,
+    "UNPAID_PENDING": 420
+  },
+  "recon_status_after": {
+    "MATCHED_FULL": 4225,
+    "OVERPAID": 296,
+    "PARTIALLY_PAID": 775,
+    "QUARANTINED_NEG_NET": 5,
+    "UNPAID_FAILED": 279,
+    "UNPAID_PENDING": 420
+  },
+  "bills_shifted_to_overpaid": 103,
+  "reconciliation_equation_exact": true
+}

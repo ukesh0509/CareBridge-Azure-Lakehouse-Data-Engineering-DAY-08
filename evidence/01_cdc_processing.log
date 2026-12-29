@@ -1,0 +1,161 @@
+CMD: python -m src.cdc_processor
+EXIT_CODE: 0
+
+{
+  "bronze_manifest_entries": 7,
+  "delta_baseline_versions": {
+    "patients": 12,
+    "clinics": 12
+  },
+  "primary_cdc_batch": {
+    "batch_id": "batch_cdc_primary_001",
+    "input_events": 60,
+    "status_counts": {
+      "APPLIED_INSERT": 20,
+      "APPLIED_SOFT_DELETE": 5,
+      "APPLIED_UPDATE": 30,
+      "REJECTED_OUT_OF_ORDER_STALE": 1,
+      "SKIPPED_DUPLICATE_EVENT": 1,
+      "SKIPPED_NO_CHANGE": 3
+    },
+    "watermarks": {
+      "clinics": 1058,
+      "patients": 1055
+    },
+    "patients_invariants": {
+      "entity": "patients",
+      "total_versions": 5139,
+      "distinct_keys": 5020,
+      "current_all": 5020,
+      "current_active": 5015,
+      "current_deleted": 5,
+      "closed_historical": 119,
+      "duplicate_current_keys": [],
+      "invalid_effective_ranges": [],
+      "overlapping_windows": [],
+      "gap_windows": [],
+      "all_valid": true
+    },
+    "clinics_invariants": {
+      "entity": "clinics",
+      "total_versions": 15,
+      "distinct_keys": 12,
+      "current_all": 12,
+      "current_active": 12,
+      "current_deleted": 0,
+      "closed_historical": 3,
+      "duplicate_current_keys": [],
+      "invalid_effective_ranges": [],
+      "overlapping_windows": [],
+      "gap_windows": [],
+      "all_valid": true
+    },
+    "patients_delta": {
+      "delta_version": 13,
+      "batch_id": "batch_cdc_primary_001",
+      "event_counts": {
+        "APPLIED_INSERT": 20,
+        "APPLIED_SOFT_DELETE": 5,
+        "APPLIED_UPDATE": 27,
+        "REJECTED_OUT_OF_ORDER_STALE": 1,
+        "SKIPPED_DUPLICATE_EVENT": 1,
+        "SKIPPED_NO_CHANGE": 3
+      },
+      "invariants": {
+        "entity": "patients",
+        "total_versions": 5139,
+        "distinct_keys": 5020,
+        "current_all": 5020,
+        "current_active": 5015,
+        "current_deleted": 5,
+        "closed_historical": 119,
+        "duplicate_current_keys": [],
+        "invalid_effective_ranges": [],
+        "overlapping_windows": [],
+        "gap_windows": [],
+        "all_valid": true
+      }
+    },
+    "clinics_delta": {
+      "delta_version": 13,
+      "batch_id": "batch_cdc_primary_001",
+      "event_counts": {
+        "APPLIED_UPDATE": 3
+      },
+      "invariants": {
+        "entity": "clinics",
+        "total_versions": 15,
+        "distinct_keys": 12,
+        "current_all": 12,
+        "current_active": 12,
+        "current_deleted": 0,
+        "closed_historical": 3,
+        "duplicate_current_keys": [],
+        "invalid_effective_ranges": [],
+        "overlapping_windows": [],
+        "gap_windows": [],
+        "all_valid": true
+      }
+    }
+  },
+  "replay_cdc_batch": {
+    "batch_id": "batch_cdc_replay_002",
+    "status_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 60
+    },
+    "new_patient_versions": 0,
+    "new_clinic_versions": 0,
+    "idempotent": true
+  },
+  "billing_corrections": {
+    "raw_billing_rows": 6150,
+    "unique_valid_bills": 5995,
+    "quarantined_bills": 5,
+    "adjusted_bills_count": 150,
+    "raw_sum_gross_inflated": "27406116.57",
+    "raw_sum_net_inflated": "24551508.67",
+    "naive_valid_double_counted_net": "24552008.67",
+    "valid_original_gross_total": "26643914.99",
+    "valid_original_net_total": "23999938.62",
+    "valid_corrected_gross_total": "26643914.99",
+    "valid_corrected_discount_total": "2748414.06",
+    "valid_corrected_net_total": "23895500.93",
+    "late_adjustment_net_delta": "-104437.69",
+    "double_counting_prevented_amount": "656507.74",
+    "total_paid_success_valid_bills": "19747987.12",
+    "net_uncollected_variance": "4147513.81",
+    "recon_status_before": {
+      "MATCHED_FULL": 4328,
+      "OVERPAID": 193,
+      "PARTIALLY_PAID": 775,
+      "QUARANTINED_NEG_NET": 5,
+      "UNPAID_FAILED": 279,
+      "UNPAID_PENDING": 420
+    },
+    "recon_status_after": {
+      "MATCHED_FULL": 4225,
+      "OVERPAID": 296,
+      "PARTIALLY_PAID": 775,
+      "QUARANTINED_NEG_NET": 5,
+      "UNPAID_FAILED": 279,
+      "UNPAID_PENDING": 420
+    },
+    "bills_shifted_to_overpaid": 103,
+    "reconciliation_equation_exact": true
+  },
+  "point_in_time_demo": {
+    "PAT-00012 @ 2023-02-14": "Mumbai",
+    "PAT-00012 @ 2023-03-01": "Kolkata",
+    "PAT-00012 @ 2026-06-16": "Bhubaneswar",
+    "PAT-00007 @ 2026-06-16": "Ahmedabad",
+    "PAT-00031 @ 2026-06-01": 0,
+    "PAT-00031 @ 2026-06-16": 1
+  },
+  "artifacts": {
+    "cdc_execution_report": "reports/cdc_execution_report.csv",
+    "scd_history": "reports/scd_history.csv",
+    "billing_correction_report": "reports/billing_correction_report.csv",
+    "duckdb_path": "data/lakehouse/curated/gold/carebridge_member4_cdc.duckdb",
+    "change_tracker_ledger": "data/lakehouse/_metadata/cdc_change_tracker.jsonl"
+  }
+}

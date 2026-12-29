@@ -1,0 +1,12 @@
+flowchart TD
+    IN["Incoming Validated CDC Event\n(entity, business_key, op, seq, ts, payload)"] --> EXIST{"Current Row Exists?\n(current_flag = 'Y')"}
+    EXIST -->|No & INSERT/UPDATE| INS["Insert v1\neffective_from = ts\neffective_to = 9999-12-31 23:59:59\ncurrent_flag = 'Y', is_deleted = 0"]
+    EXIST -->|No & DELETE| SKIPD["SKIPPED_DELETE_MISSING_KEY"]
+    EXIST -->|Yes & DELETE| DEL["Close old row (effective_to = ts, current_flag = 'N')\nInsert tombstone (is_deleted = 1, current_flag = 'Y',\ndelete_reason preserved; historical facts intact)"]
+    EXIST -->|Yes & UPDATE| HASH{"attr_hash changed?"}
+    HASH -->|No| NOOP["SKIPPED_NO_CHANGE\n(PAT-00021, PAT-00022, PAT-00029)"]
+    HASH -->|Yes| UPD["Close old row (effective_to = ts, current_flag = 'N')\nInsert v(n+1) (effective_from = ts,\neffective_to = 9999-12-31 23:59:59, current_flag = 'Y')"]
+    INS --> INV["validate_invariants():\n1 current/key | 0 overlaps | 0 gaps"]
+    UPD --> INV
+    DEL --> INV
+    INV --> ASOF["lookup_as_of(key, past_date)\n& sql/historical_lookup.sql"]

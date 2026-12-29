@@ -1,0 +1,8 @@
+flowchart LR
+    RAW["data/raw/billing.csv\n(6,150 rows | raw net 24,551,508.67)"] --> QG{"Financial Quality Gate\nnet >= 0 & |gross-disc-net| <= 0.01"}
+    QG -->|Fail: 5 rows| QUAR["QUARANTINED\nBILL-000001..001001 (-100.00)\nExcluded from net revenue"]
+    QG -->|Pass: 6,145 rows| GRP["Group by bill_id (5,995 valid keys)\nSort ascending by updated_at"]
+    GRP --> REPL["Replacement Logic (NO Addition!)\nLatest version replaces original:\n150 late 25% discount adj. (+3d)\nNet: 23,999,938.62 -> 23,895,500.93\nDelta: -104,437.69"]
+    PAY["data/raw/payments.csv\n(6,000 rows | Success 19,747,987.12)"] --> REC["Payment Reconciliation\nBefore vs After Late Corrections\n103 MATCHED_FULL -> OVERPAID\n(193 -> 296 overpaid bills)"]
+    REPL --> REC
+    REC --> OUT["reports/billing_correction_report.csv\n(150 corrected + 5 quarantined = 155 rows)\nDouble-counting prevented: 656,507.74"]

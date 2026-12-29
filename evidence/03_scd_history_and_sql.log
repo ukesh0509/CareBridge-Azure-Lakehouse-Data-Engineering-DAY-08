@@ -1,0 +1,82 @@
+DB: data/lakehouse/curated/gold/carebridge_member4_cdc.duckdb
+
+--- Q1: Retrieve current dimension records (active patients vs tombstones + clinics) (2 row(s)) ---
+| dimension         |   total_rows |   distinct_keys |   current_incl_deleted |   current_active |   soft_deleted_tombstones |   historical_closed_versions |
+|-------------------|--------------|-----------------|------------------------|------------------|---------------------------|------------------------------|
+| dim_patients_scd2 |         5139 |            5020 |                   5020 |             5015 |                         5 |                          119 |
+| dim_clinics_scd2  |           15 |              12 |                     12 |               11 |                         1 |                            3 |
+
+--- Q2: Retrieve dimension record valid on a selected past date (AS OF lookup) (4 row(s)) ---
+| snapshot_label               | patient_id   | masked_name       | masked_dob   | city        |   version_num |   is_deleted | effective_from      | effective_to        |
+|------------------------------|--------------|-------------------|--------------|-------------|---------------|--------------|---------------------|---------------------|
+| Mid-Raw (2023-02-14)         | PAT-00012    | REDACTED_a0212175 | 2004-**-**   | Mumbai      |             1 |            0 | 2023-01-01 00:00:00 | 2023-02-17 01:00:00 |
+| Post-Raw-Update (2023-03-01) | PAT-00012    | REDACTED_a0212175 | 2004-**-**   | Kolkata     |             2 |            0 | 2023-02-17 01:00:00 | 2026-06-15 11:12:00 |
+| Pre-CDC (2026-06-01)         | PAT-00012    | REDACTED_a0212175 | 2004-**-**   | Kolkata     |             2 |            0 | 2023-02-17 01:00:00 | 2026-06-15 11:12:00 |
+| Post-CDC (2026-06-16)        | PAT-00012    | REDACTED_a0212175 | 2004-**-**   | Bhubaneswar |             3 |            0 | 2026-06-15 11:12:00 | 9999-12-31 23:59:59 |
+
+--- Q3: Display complete version history for key CDC / SCD2 business keys (12 row(s)) ---
+| patient_sk    | patient_id   | masked_name       | city        | source_system   |   version_num | effective_from      | effective_to        | current_flag   |   is_deleted |   last_source_sequence | last_change_event      |
+|---------------|--------------|-------------------|-------------|-----------------|---------------|---------------------|---------------------|----------------|--------------|------------------------|------------------------|
+| PAT_SK-003399 | PAT-00006    | REDACTED_b4dbfe96 | Hyderabad   | PARTNER_API     |             1 | 2023-12-01 00:00:00 | 2026-06-15 11:06:00 | N              |            0 |                      0 | RAW_BASELINE           |
+| PAT_SK-005113 | PAT-00006    | REDACTED_b4dbfe96 | Kolkata     | PARTNER_API     |             2 | 2026-06-15 11:06:00 | 9999-12-31 23:59:59 | Y              |            0 |                   1026 | DELTA_MERGE_UPDATE     |
+| PAT_SK-004721 | PAT-00007    | REDACTED_75de52ba | Kolkata     | EHR_SQL         |             1 | 2024-07-28 00:00:00 | 2026-06-15 11:07:00 | N              |            0 |                      0 | RAW_BASELINE           |
+| PAT_SK-005114 | PAT-00007    | REDACTED_75de52ba | Ahmedabad   | EHR_SQL         |             2 | 2026-06-15 11:07:00 | 9999-12-31 23:59:59 | Y              |            0 |                   1027 | DELTA_MERGE_UPDATE     |
+| PAT_SK-001316 | PAT-00012    | REDACTED_a0212175 | Mumbai      | EHR_SQL         |             1 | 2023-01-01 00:00:00 | 2023-02-17 01:00:00 | N              |            0 |                      0 | RAW_BASELINE           |
+| PAT_SK-001343 | PAT-00012    | REDACTED_a0212175 | Kolkata     | PARTNER_API     |             2 | 2023-02-17 01:00:00 | 2026-06-15 11:12:00 | N              |            0 |                      0 | RAW_UPDATE_PARTNER_API |
+| PAT_SK-005119 | PAT-00012    | REDACTED_a0212175 | Bhubaneswar | EHR_SQL         |             3 | 2026-06-15 11:12:00 | 9999-12-31 23:59:59 | Y              |            0 |                   1032 | DELTA_MERGE_UPDATE     |
+| PAT_SK-001683 | PAT-00019    | REDACTED_82199f2c | Hyderabad   | CLINIC_CSV      |             1 | 2023-01-04 00:00:00 | 2023-05-03 17:00:00 | N              |            0 |                      0 | RAW_BASELINE           |
+| PAT_SK-001703 | PAT-00019    | REDACTED_82199f2c | Pune        | PARTNER_API     |             2 | 2023-05-03 17:00:00 | 2026-06-15 11:19:00 | N              |            0 |                      0 | RAW_UPDATE_PARTNER_API |
+| PAT_SK-005126 | PAT-00019    | REDACTED_82199f2c | Chennai     | CLINIC_CSV      |             3 | 2026-06-15 11:19:00 | 9999-12-31 23:59:59 | Y              |            0 |                   1039 | DELTA_MERGE_UPDATE     |
+| PAT_SK-003967 | PAT-00031    | REDACTED_98b8dbf3 | Jaipur      | PARTNER_API     |             1 | 2024-04-27 00:00:00 | 2026-06-15 12:01:00 | N              |            0 |                      0 | RAW_BASELINE           |
+| PAT_SK-005135 | PAT-00031    | REDACTED_98b8dbf3 | Jaipur      | PARTNER_API     |             2 | 2026-06-15 12:01:00 | 9999-12-31 23:59:59 | Y              |            1 |                   1051 | DELTA_MERGE_DELETE     |
+
+--- Q3b: Complete clinic SCD Type 2 history (renamed Hub clinics + inactive CLN-012) (7 row(s)) ---
+| clinic_sk     | clinic_id   | clinic_name                  | city      | region   | active_flag   |   version_num | effective_from      | effective_to        | current_flag   |   last_source_sequence |
+|---------------|-------------|------------------------------|-----------|----------|---------------|---------------|---------------------|---------------------|----------------|------------------------|
+| CLN_SK-000001 | CLN-001     | CareBridge Indiranagar       | Bengaluru | South    | Y             |             1 | 2022-01-01 00:00:00 | 2026-06-15 14:01:00 | N              |                      0 |
+| CLN_SK-000013 | CLN-001     | CareBridge Indiranagar Hub   | Bengaluru | South    | Y             |             2 | 2026-06-15 14:01:00 | 9999-12-31 23:59:59 | Y              |                   1056 |
+| CLN_SK-000002 | CLN-002     | CareBridge Whitefield        | Bengaluru | South    | Y             |             1 | 2022-01-01 00:00:00 | 2026-06-15 14:02:00 | N              |                      0 |
+| CLN_SK-000014 | CLN-002     | CareBridge Whitefield Hub    | Bengaluru | South    | Y             |             2 | 2026-06-15 14:02:00 | 9999-12-31 23:59:59 | Y              |                   1057 |
+| CLN_SK-000003 | CLN-003     | CareBridge Jubilee Hills     | Hyderabad | South    | Y             |             1 | 2022-01-01 00:00:00 | 2026-06-15 14:03:00 | N              |                      0 |
+| CLN_SK-000015 | CLN-003     | CareBridge Jubilee Hills Hub | Hyderabad | South    | Y             |             2 | 2026-06-15 14:03:00 | 9999-12-31 23:59:59 | Y              |                   1058 |
+| CLN_SK-000012 | CLN-012     | CareBridge Legacy Annex      | Delhi     | North    | N             |             1 | 2022-01-01 00:00:00 | 9999-12-31 23:59:59 | Y              |                      0 |
+
+--- Q4: Identify duplicate current records (EXPECTED: 0 rows) (0 row(s)) ---
+| patient_id   | current_count   |
+|--------------|-----------------|
+
+--- Q5: Validate effective date ranges (invalid, overlapping, or gap windows; EXPECTED: 0 violations) (1 row(s)) ---
+| check_name       |   invalid_ranges |   overlapping_windows |   gap_windows |
+|------------------|------------------|-----------------------|---------------|
+| VALIDATION_CHECK |                0 |                     0 |             0 |
+
+--- Q6: Verify exactly one current version per business key (EXPECTED: 0 violations) (1 row(s)) ---
+|   total_business_keys |   keys_with_exactly_one_current |   violation_count |
+|-----------------------|---------------------------------|-------------------|
+|                  5020 |                            5020 |                 0 |
+
+--- Q7: Verify soft-deleted patients keep historical lineage (never hard-deleted) (5 row(s)) ---
+| patient_id   | delete_reason             | deleted_at          |   retained_appointments |   retained_visits |
+|--------------|---------------------------|---------------------|-------------------------|-------------------|
+| PAT-00031    | synthetic_erasure_request | 2026-06-15 12:01:00 |                       4 |                 4 |
+| PAT-00032    | synthetic_erasure_request | 2026-06-15 12:02:00 |                       3 |                 2 |
+| PAT-00033    | synthetic_erasure_request | 2026-06-15 12:03:00 |                       5 |                 3 |
+| PAT-00034    | synthetic_erasure_request | 2026-06-15 12:04:00 |                       4 |                 3 |
+| PAT-00035    | synthetic_erasure_request | 2026-06-15 12:05:00 |                       5 |                 2 |
+
+--- Q8: CDC Execution Summary by Batch & Processing Status (Primary + Replay) (7 row(s)) ---
+| batch_id              | processing_status           |   event_count |
+|-----------------------|-----------------------------|---------------|
+| batch_cdc_primary_001 | APPLIED_INSERT              |            20 |
+| batch_cdc_primary_001 | APPLIED_SOFT_DELETE         |             5 |
+| batch_cdc_primary_001 | APPLIED_UPDATE              |            30 |
+| batch_cdc_primary_001 | REJECTED_OUT_OF_ORDER_STALE |             1 |
+| batch_cdc_primary_001 | SKIPPED_DUPLICATE_EVENT     |             1 |
+| batch_cdc_primary_001 | SKIPPED_NO_CHANGE           |             3 |
+| batch_cdc_replay_002  | SKIPPED_DUPLICATE_EVENT     |            60 |
+
+--- Q9: Billing Correction Reconciliation Summary (2 row(s)) ---
+| correction_status   |   bill_count |   orig_net_total |   corrected_net_total |   net_adjustment_delta |   shifted_to_overpaid_cnt |
+|---------------------|--------------|------------------|-----------------------|------------------------|---------------------------|
+| CORRECTED_REPLACED  |          150 |        656507.74 |             552070.05 |             -104437.69 |                       103 |
+| QUARANTINED         |            5 |          -500.00 |                  0.00 |                   0.00 |                         0 |
