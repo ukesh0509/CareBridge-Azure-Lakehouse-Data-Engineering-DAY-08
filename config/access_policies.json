@@ -1,0 +1,98 @@
+{
+  "project": "CareBridge-Azure-Lakehouse-Day08",
+  "disclaimer": "Training/hackathon simulation only; not a production healthcare compliance certification.",
+  "identity_provider": "Microsoft Entra ID (Simulated locally)",
+  "key_vault": {
+    "vault_name": "kv-carebridge-day08",
+    "secret_references": [
+      "adls-sp-ingestion-client-id",
+      "databricks-pat-secret",
+      "azure-sql-admin-connstr"
+    ],
+    "note": "Secrets are referenced by Key Vault secret name only; never committed to Git."
+  },
+  "sensitive_attributes": {
+    "patients": {
+      "full_name": {
+        "classification": "PII_RESTRICTED",
+        "masking_strategy": "redact_or_exclude",
+        "analytics_exposure": "EXCLUDED"
+      },
+      "date_of_birth": {
+        "classification": "PII_RESTRICTED",
+        "masking_strategy": "year_only_or_exclude",
+        "analytics_exposure": "MASKED_YEAR_ONLY"
+      }
+    }
+  },
+  "roles": {
+    "ingestion_service": {
+      "entra_principal": "sp-carebridge-adf-ingestion",
+      "azure_rbac": "Storage Blob Data Contributor (scoped to landing/raw, quarantine)",
+      "zone_acls": {
+        "landing/raw": "rwx",
+        "validated/silver": "---",
+        "curated/gold": "---",
+        "quarantine": "rwx",
+        "_metadata": "rwx"
+      },
+      "can_view_unmasked_pii": true
+    },
+    "transformation_engineer": {
+      "entra_principal": "sp-carebridge-databricks-etl",
+      "azure_rbac": "Storage Blob Data Contributor (lakehouse container)",
+      "unity_catalog": ["USE CATALOG", "USE SCHEMA", "CREATE TABLE", "MODIFY", "SELECT"],
+      "zone_acls": {
+        "landing/raw": "r-x",
+        "validated/silver": "rwx",
+        "curated/gold": "rwx",
+        "quarantine": "rwx",
+        "_metadata": "rwx"
+      },
+      "can_view_unmasked_pii": true
+    },
+    "analytics_reader": {
+      "entra_principal": "grp-carebridge-bi-analysts",
+      "azure_rbac": "Storage Blob Data Reader (scoped to curated/gold only)",
+      "unity_catalog": ["USE CATALOG", "USE SCHEMA", "SELECT (masked views only)"],
+      "zone_acls": {
+        "landing/raw": "---",
+        "validated/silver": "---",
+        "curated/gold": "r-x",
+        "quarantine": "---",
+        "_metadata": "---"
+      },
+      "can_view_unmasked_pii": false
+    },
+    "security_auditor": {
+      "entra_principal": "grp-carebridge-governance-audit",
+      "azure_rbac": "Reader + Storage Blob Data Reader (_metadata)",
+      "zone_acls": {
+        "landing/raw": "---",
+        "validated/silver": "r-x",
+        "curated/gold": "r-x",
+        "quarantine": "r-x",
+        "_metadata": "r-x"
+      },
+      "can_view_unmasked_pii": false
+    }
+  },
+  "retention_policies": {
+    "landing/raw": {
+      "hot_days": 30,
+      "cool_days": 180,
+      "archive_days": 365,
+      "delete_after_days": 2555
+    },
+    "validated/silver": {
+      "delta_time_travel_retention_days": 30,
+      "soft_delete_retention_days": 90
+    },
+    "curated/gold": {
+      "delta_time_travel_retention_days": 90
+    },
+    "audit_logs": {
+      "immutable_retention_days": 365
+    }
+  }
+}
