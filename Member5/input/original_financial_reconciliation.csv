@@ -1,0 +1,5 @@
+dataset,column,source_parseable,accepted,rejected,duplicate,silver,matches
+billing,gross_amount,27406116.57,26643914.99,26108.23,736093.35,26643914.99,True
+billing,discount_amount,2830996.03,2748414.06,2996.36,79585.61,2748414.06,True
+billing,net_amount,24551508.67,23895500.93,-500.00,656507.74,23895500.93,True
+payments,payment_amount,20870712.72,20870712.72,0.00,0.00,20870712.72,True

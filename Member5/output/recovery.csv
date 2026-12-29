@@ -1,0 +1,7 @@
+incident,before,after,verified
+Watermark,advanced to 3 after failure,replayed 2 and 3,PASS
+CDC replay,four deliveries,two versions,PASS
+Stale update,2 after 3,Bengaluru retained,PASS
+Schema drift,amount renamed,invalid header isolated,PASS
+Partial publish,interrupted after one row,rollback and retry twice,PASS
+Late correction,B1 paid 100,"net 90, overpaid 10",PASS

@@ -1,0 +1,5 @@
+bill_id,net_amount,received,balance,state
+B1,100,100.0,0.0,PAID
+B2,80,0,80.0,UNPAID
+B3,60,20.0,40.0,PARTIAL
+B4,90,100.0,-10.0,OVERPAID

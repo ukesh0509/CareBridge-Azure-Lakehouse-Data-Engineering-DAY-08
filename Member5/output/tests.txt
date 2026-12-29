@@ -1,0 +1,10 @@
+test_count (__main__.Integration.test_count) ... ok
+test_gate (__main__.Integration.test_gate) ... ok
+test_money (__main__.Integration.test_money) ... ok
+test_repeat (__main__.Integration.test_repeat) ... ok
+test_replay (__main__.Integration.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.507s
+
+OK
