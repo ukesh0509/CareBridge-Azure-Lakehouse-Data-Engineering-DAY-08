@@ -1,0 +1,10 @@
+{
+  "watermarks": {
+    "patients": "2027-06-06T15:05:10Z",
+    "appointments": "2026-12-18T02:50:36Z",
+    "visits": "2026-12-14T23:56:01Z",
+    "billing": "2027-01-12T17:37:34Z",
+    "payments": "2027-01-25T05:07:43Z",
+    "cdc_changes": 1200
+  }
+}

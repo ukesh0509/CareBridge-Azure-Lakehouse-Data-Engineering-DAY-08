@@ -1,0 +1,12 @@
+﻿{
+  "sources": [
+    {
+      "source_name": "patients",
+      "path": "../patients.csv",
+      "format": "csv",
+      "load_type": "incremental",
+      "watermark_column": "updated_at",
+      "business_key": "patient_id"
+    }
+  ]
+}
