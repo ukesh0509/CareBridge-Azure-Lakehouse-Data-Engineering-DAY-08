@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph M1["Member 1 (Merged c45991b - Reused Read-Only)"]
+        RAW["data/raw/ (7 files, SHA-256)"]
+        STG["src/storage.py (ADLSGen2Lakehouse)"]
+        SEC["src/security.py (SecurityManager + RBAC/PII)"]
+    end
+    subgraph M3["Member 3 (Merged on origin/main e05d064)"]
+        M3Q["PySpark/Delta Quality Gates\n(Isolated; hands off CDC/SCD2 to M4)"]
+    end
+    subgraph M4["Member 4 - Local Simulation (day08/siddiq)"]
+        TRK["src/change_tracker.py\nEvent ID + JSONL Ledger"]
+        SCD["src/scd_type2.py\neffective_from/to, current_flag"]
+        DMG["src/delta_merge.py\n_delta_log + Versioned Parquet"]
+        CDC["src/cdc_processor.py\nValidation, Ordering, Replay"]
+        BIL["src/billing_corrections.py\nReplacement + Reconciliation"]
+        DB["DuckDB + sql/historical_lookup.sql"]
+        REP["reports/*.csv + evidence/*.log"]
+    end
+    subgraph AZ["Azure Cloud Target (Blueprint Only - Not Deployed)"]
+        AZS["ADLS Gen2 -> Databricks Delta MERGE INTO\n-> Unity Catalog Masked Views"]
+    end
+    RAW --> CDC
+    STG --> CDC
+    CDC --> TRK
+    CDC --> SCD
+    CDC --> DMG
+    RAW --> BIL
+    DMG --> SEC
+    SEC --> DB
+    BIL --> DB
+    CDC --> REP
+    BIL --> REP
+    M4 -. "Target Blueprint (sql/delta_merge_reference.sql)" .-> AZ

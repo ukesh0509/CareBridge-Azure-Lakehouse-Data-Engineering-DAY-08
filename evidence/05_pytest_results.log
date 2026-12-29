@@ -1,0 +1,27 @@
+CMD: python -m pytest tests/test_cdc.py tests/test_scd_type2.py tests/test_member1.py -v
+EXIT_CODE: 0
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\khamu\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\khamu\OneDrive\Desktop\CareBridge-Azure-Lakehouse-Data-Engineering-DAY-08
+collecting ... collected 16 items
+
+tests/test_cdc.py::test_new_insert_event PASSED                          [  6%]
+tests/test_cdc.py::test_existing_record_update PASSED                    [ 12%]
+tests/test_cdc.py::test_delete_soft_tombstone_preserves_history PASSED   [ 18%]
+tests/test_cdc.py::test_duplicate_delivery_and_idempotent_replay_via_delta_merge PASSED [ 25%]
+tests/test_cdc.py::test_out_of_order_stale_sequence_rejected PASSED      [ 31%]
+tests/test_cdc.py::test_multiple_updates_same_business_key PASSED        [ 37%]
+tests/test_cdc.py::test_late_billing_corrections_no_double_count PASSED  [ 43%]
+tests/test_cdc.py::test_invalid_business_key_rejected PASSED             [ 50%]
+tests/test_cdc.py::test_missing_or_invalid_timestamp_rejected PASSED     [ 56%]
+tests/test_scd_type2.py::test_scd2_version_creation_and_effective_windows PASSED [ 62%]
+tests/test_scd_type2.py::test_exactly_one_current_record_and_valid_ranges PASSED [ 68%]
+tests/test_scd_type2.py::test_unchanged_record_creates_no_spurious_version PASSED [ 75%]
+tests/test_scd_type2.py::test_point_in_time_historical_lookup PASSED     [ 81%]
+tests/test_member1.py::TestSyntheticDatasets::test_all_seven_files_exist_and_meet_scale PASSED [ 87%]
+tests/test_member1.py::TestADLSGen2Storage::test_zones_landing_and_checksum PASSED [ 93%]
+tests/test_member1.py::TestSecurityGovernance::test_rbac_and_pii_masking PASSED [100%]
+
+============================= 16 passed in 11.85s =============================

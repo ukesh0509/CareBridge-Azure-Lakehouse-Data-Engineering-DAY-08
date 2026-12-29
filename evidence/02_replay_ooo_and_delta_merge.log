@@ -1,0 +1,558 @@
+=== DELTA-EQUIVALENT TRANSACTION LOG: dim_patients_scd2 ===
+--- 000000.json ---
+{
+  "version": 0,
+  "timestamp": "2026-12-29T10:01:47.675531+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000000.parquet",
+  "total_rows": 5087,
+  "metrics": {
+    "entity": "patients",
+    "total_versions": 5087,
+    "distinct_keys": 5000,
+    "current_all": 5000,
+    "current_active": 5000,
+    "current_deleted": 0,
+    "closed_historical": 87,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000001.json ---
+{
+  "version": 1,
+  "timestamp": "2026-12-29T10:01:48.122442+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000001.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_INSERT": 20,
+      "APPLIED_SOFT_DELETE": 5,
+      "APPLIED_UPDATE": 27,
+      "REJECTED_OUT_OF_ORDER_STALE": 1,
+      "SKIPPED_DUPLICATE_EVENT": 1,
+      "SKIPPED_NO_CHANGE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000002.json ---
+{
+  "version": 2,
+  "timestamp": "2026-12-29T10:01:48.562991+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000002.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 57
+    },
+    "invariants_valid": true
+  }
+}
+--- 000003.json ---
+{
+  "version": 3,
+  "timestamp": "2026-12-29T10:02:33.490702+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000003.parquet",
+  "total_rows": 5087,
+  "metrics": {
+    "entity": "patients",
+    "total_versions": 5087,
+    "distinct_keys": 5000,
+    "current_all": 5000,
+    "current_active": 5000,
+    "current_deleted": 0,
+    "closed_historical": 87,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000004.json ---
+{
+  "version": 4,
+  "timestamp": "2026-12-29T10:02:34.075076+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000004.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_INSERT": 20,
+      "APPLIED_SOFT_DELETE": 5,
+      "APPLIED_UPDATE": 27,
+      "REJECTED_OUT_OF_ORDER_STALE": 1,
+      "SKIPPED_DUPLICATE_EVENT": 1,
+      "SKIPPED_NO_CHANGE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000005.json ---
+{
+  "version": 5,
+  "timestamp": "2026-12-29T10:02:34.720579+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000005.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 57
+    },
+    "invariants_valid": true
+  }
+}
+--- 000006.json ---
+{
+  "version": 6,
+  "timestamp": "2026-12-29T10:03:01.083979+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000006.parquet",
+  "total_rows": 5087,
+  "metrics": {
+    "entity": "patients",
+    "total_versions": 5087,
+    "distinct_keys": 5000,
+    "current_all": 5000,
+    "current_active": 5000,
+    "current_deleted": 0,
+    "closed_historical": 87,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000007.json ---
+{
+  "version": 7,
+  "timestamp": "2026-12-29T10:03:01.512280+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000007.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_INSERT": 20,
+      "APPLIED_SOFT_DELETE": 5,
+      "APPLIED_UPDATE": 27,
+      "REJECTED_OUT_OF_ORDER_STALE": 1,
+      "SKIPPED_DUPLICATE_EVENT": 1,
+      "SKIPPED_NO_CHANGE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000008.json ---
+{
+  "version": 8,
+  "timestamp": "2026-12-29T10:03:02.021615+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000008.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 57
+    },
+    "invariants_valid": true
+  }
+}
+--- 000009.json ---
+{
+  "version": 9,
+  "timestamp": "2026-12-29T10:03:28.579625+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000009.parquet",
+  "total_rows": 5087,
+  "metrics": {
+    "entity": "patients",
+    "total_versions": 5087,
+    "distinct_keys": 5000,
+    "current_all": 5000,
+    "current_active": 5000,
+    "current_deleted": 0,
+    "closed_historical": 87,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000010.json ---
+{
+  "version": 10,
+  "timestamp": "2026-12-29T10:03:29.029068+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000010.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_INSERT": 20,
+      "APPLIED_SOFT_DELETE": 5,
+      "APPLIED_UPDATE": 27,
+      "REJECTED_OUT_OF_ORDER_STALE": 1,
+      "SKIPPED_DUPLICATE_EVENT": 1,
+      "SKIPPED_NO_CHANGE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000011.json ---
+{
+  "version": 11,
+  "timestamp": "2026-12-29T10:03:29.532058+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000011.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 57
+    },
+    "invariants_valid": true
+  }
+}
+--- 000012.json ---
+{
+  "version": 12,
+  "timestamp": "2026-12-29T10:04:07.878498+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000012.parquet",
+  "total_rows": 5087,
+  "metrics": {
+    "entity": "patients",
+    "total_versions": 5087,
+    "distinct_keys": 5000,
+    "current_all": 5000,
+    "current_active": 5000,
+    "current_deleted": 0,
+    "closed_historical": 87,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000013.json ---
+{
+  "version": 13,
+  "timestamp": "2026-12-29T10:04:08.294568+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000013.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_INSERT": 20,
+      "APPLIED_SOFT_DELETE": 5,
+      "APPLIED_UPDATE": 27,
+      "REJECTED_OUT_OF_ORDER_STALE": 1,
+      "SKIPPED_DUPLICATE_EVENT": 1,
+      "SKIPPED_NO_CHANGE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000014.json ---
+{
+  "version": 14,
+  "timestamp": "2026-12-29T10:04:08.895240+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_patients_scd2/versions/v000014.parquet",
+  "total_rows": 5139,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 57
+    },
+    "invariants_valid": true
+  }
+}
+
+=== DELTA-EQUIVALENT TRANSACTION LOG: dim_clinics_scd2 ===
+--- 000000.json ---
+{
+  "version": 0,
+  "timestamp": "2026-12-29T10:01:47.703040+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000000.parquet",
+  "total_rows": 12,
+  "metrics": {
+    "entity": "clinics",
+    "total_versions": 12,
+    "distinct_keys": 12,
+    "current_all": 12,
+    "current_active": 12,
+    "current_deleted": 0,
+    "closed_historical": 0,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000001.json ---
+{
+  "version": 1,
+  "timestamp": "2026-12-29T10:01:48.154174+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000001.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_UPDATE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000002.json ---
+{
+  "version": 2,
+  "timestamp": "2026-12-29T10:01:48.601812+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000002.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000003.json ---
+{
+  "version": 3,
+  "timestamp": "2026-12-29T10:02:33.522997+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000003.parquet",
+  "total_rows": 12,
+  "metrics": {
+    "entity": "clinics",
+    "total_versions": 12,
+    "distinct_keys": 12,
+    "current_all": 12,
+    "current_active": 12,
+    "current_deleted": 0,
+    "closed_historical": 0,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000004.json ---
+{
+  "version": 4,
+  "timestamp": "2026-12-29T10:02:34.124151+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000004.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_UPDATE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000005.json ---
+{
+  "version": 5,
+  "timestamp": "2026-12-29T10:02:34.761348+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000005.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000006.json ---
+{
+  "version": 6,
+  "timestamp": "2026-12-29T10:03:01.115039+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000006.parquet",
+  "total_rows": 12,
+  "metrics": {
+    "entity": "clinics",
+    "total_versions": 12,
+    "distinct_keys": 12,
+    "current_all": 12,
+    "current_active": 12,
+    "current_deleted": 0,
+    "closed_historical": 0,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000007.json ---
+{
+  "version": 7,
+  "timestamp": "2026-12-29T10:03:01.552433+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000007.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_UPDATE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000008.json ---
+{
+  "version": 8,
+  "timestamp": "2026-12-29T10:03:02.054304+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000008.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000009.json ---
+{
+  "version": 9,
+  "timestamp": "2026-12-29T10:03:28.611796+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000009.parquet",
+  "total_rows": 12,
+  "metrics": {
+    "entity": "clinics",
+    "total_versions": 12,
+    "distinct_keys": 12,
+    "current_all": 12,
+    "current_active": 12,
+    "current_deleted": 0,
+    "closed_historical": 0,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000010.json ---
+{
+  "version": 10,
+  "timestamp": "2026-12-29T10:03:29.096296+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000010.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_UPDATE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000011.json ---
+{
+  "version": 11,
+  "timestamp": "2026-12-29T10:03:29.561901+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000011.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000012.json ---
+{
+  "version": 12,
+  "timestamp": "2026-12-29T10:04:07.906944+00:00",
+  "batch_id": "batch_baseline_v0",
+  "operation": "SEED_BASELINE",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000012.parquet",
+  "total_rows": 12,
+  "metrics": {
+    "entity": "clinics",
+    "total_versions": 12,
+    "distinct_keys": 12,
+    "current_all": 12,
+    "current_active": 12,
+    "current_deleted": 0,
+    "closed_historical": 0,
+    "duplicate_current_keys": [],
+    "invalid_effective_ranges": [],
+    "overlapping_windows": [],
+    "gap_windows": [],
+    "all_valid": true
+  }
+}
+--- 000013.json ---
+{
+  "version": 13,
+  "timestamp": "2026-12-29T10:04:08.342775+00:00",
+  "batch_id": "batch_cdc_primary_001",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000013.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "APPLIED_UPDATE": 3
+    },
+    "invariants_valid": true
+  }
+}
+--- 000014.json ---
+{
+  "version": 14,
+  "timestamp": "2026-12-29T10:04:08.940244+00:00",
+  "batch_id": "batch_cdc_replay_002",
+  "operation": "MERGE_SCD2",
+  "snapshot_file": "data/lakehouse/curated/gold/delta_clinics_scd2/versions/v000014.parquet",
+  "total_rows": 15,
+  "metrics": {
+    "event_counts": {
+      "SKIPPED_DUPLICATE_EVENT": 3
+    },
+    "invariants_valid": true
+  }
+}

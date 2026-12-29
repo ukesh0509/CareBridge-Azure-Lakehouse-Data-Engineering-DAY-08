@@ -1,0 +1,10 @@
+flowchart LR
+    SRC["data/raw/cdc_changes.json\n(60 Events: 20 INS, 35 UPD, 5 DEL)"] --> VAL["validate_cdc_event()\nKey regex, payload match,\nISO timestamp & seq check"]
+    VAL -->|Invalid| REJ["ChangeTracker Ledger\nREJECTED_INVALID_BUSINESS_KEY\nREJECTED_INVALID_TIMESTAMP"]
+    VAL -->|Valid| ORD["Deterministic Ordering\n(event_timestamp, -source_sequence)"]
+    ORD --> DEDUP{"ChangeTracker\nDuplicate / Replay?\n(event_id or entity,key,seq)"}
+    DEDUP -->|Yes| SKIP["SKIPPED_DUPLICATE_EVENT\n(PAT-00006 seq=1026; replay 60/60)"]
+    DEDUP -->|No| SEQ{"source_sequence >\ncurrent.last_source_sequence?"}
+    SEQ -->|No - Stale| OOO["REJECTED_OUT_OF_ORDER_STALE\n(PAT-00007 seq=977 LegacyCity)"]
+    SEQ -->|Yes| SCD["SCDType2Dimension + DeltaMergeTable\nINSERT / UPDATE / Soft-DELETE\nattr_hash no-op skip (3 events)"]
+    SCD --> LOG["reports/cdc_execution_report.csv\n_delta_log/000000..000002.json\n(Azure Target: Databricks Auto Loader + Delta)"]

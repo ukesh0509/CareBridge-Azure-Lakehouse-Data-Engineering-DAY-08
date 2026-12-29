@@ -1,0 +1,35 @@
+BRANCH: day08/siddiq
+MAIN COMMIT (local): c45991b
+ORIGIN/MAIN COMMIT:  e05d064
+ORIGIN/DAY08/SIDDIQ: 58b5b96
+
+--- git status --short --branch ---
+## day08/siddiq...origin/day08/siddiq [ahead 2]
+?? Report/
+?? diagrams/
+?? docs/member4_architecture_documentation.md
+?? docs/member4_demo_script.md
+?? docs/member4_implementation_report.md
+?? docs/member4_individual_contribution_report.md
+?? docs/member4_test_execution_report.md
+?? evidence/
+?? reports/
+?? scripts/generate_member4_diagrams.py
+?? scripts/generate_member4_pdf.py
+?? scripts/run_member4_evidence.py
+?? sql/
+?? src/billing_corrections.py
+?? src/cdc_processor.py
+?? src/change_tracker.py
+?? src/delta_merge.py
+?? src/scd_type2.py
+?? tests/test_cdc.py
+?? tests/test_scd_type2.py
+
+--- git diff --name-only main (tracked changes) ---
+
+
+--- git log --oneline --decorate -n 6 ---
+c45991b (HEAD -> day08/siddiq, main) Merge pull request #1 from ukesh0509/day08/charan
+a9a5e1a Implement Member 1: synthetic datasets, ADLS Gen2 storage, and security governance
+58b5b96 (origin/day08/siddiq, origin/day08/channabasava) Initial commit
