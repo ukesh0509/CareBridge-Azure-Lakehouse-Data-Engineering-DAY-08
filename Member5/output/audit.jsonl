@@ -1,0 +1,45 @@
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.323516+00:00", "stage": "original", "result": "BLOCKED", "evidence": "25 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.325025+00:00", "stage": "corrected", "result": "PASS", "evidence": "0 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.327424+00:00", "stage": "Watermark", "result": "PASS", "evidence": "replayed 2 and 3"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.328051+00:00", "stage": "CDC replay", "result": "PASS", "evidence": "two versions"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.328112+00:00", "stage": "Stale update", "result": "PASS", "evidence": "Bengaluru retained"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.328139+00:00", "stage": "Schema drift", "result": "PASS", "evidence": "invalid header isolated"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.328325+00:00", "stage": "Partial publish", "result": "PASS", "evidence": "rollback and retry twice"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.335843+00:00", "stage": "Late correction", "result": "PASS", "evidence": "330 to 320 after two deliveries"}
+{"run": "5c109186fe3445b4805c77fd38b9173b", "utc": "2026-12-29T16:15:16.338093+00:00", "stage": "Complete", "result": "PASS", "evidence": "6 local drills | 6 SQL reports | dashboard.html"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.227561+00:00", "stage": "original", "result": "BLOCKED", "evidence": "25 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.228340+00:00", "stage": "corrected", "result": "PASS", "evidence": "0 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.229450+00:00", "stage": "Watermark", "result": "PASS", "evidence": "replayed 2 and 3"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.229653+00:00", "stage": "CDC replay", "result": "PASS", "evidence": "two versions"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.229742+00:00", "stage": "Stale update", "result": "PASS", "evidence": "Bengaluru retained"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.229772+00:00", "stage": "Schema drift", "result": "PASS", "evidence": "invalid header isolated"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.229881+00:00", "stage": "Partial publish", "result": "PASS", "evidence": "rollback and retry twice"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.233894+00:00", "stage": "Late correction", "result": "PASS", "evidence": "330 to 320 after two deliveries"}
+{"run": "fcd946f997104676a67b52db03a66b1f", "utc": "2026-12-29T16:42:11.234280+00:00", "stage": "Complete", "result": "PASS", "evidence": "6 local drills | 6 SQL reports | dashboard.html"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.788841+00:00", "stage": "original", "result": "BLOCKED", "evidence": "25 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.804592+00:00", "stage": "corrected", "result": "PASS", "evidence": "0 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.804592+00:00", "stage": "Watermark", "result": "PASS", "evidence": "replayed 2 and 3"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.807553+00:00", "stage": "CDC replay", "result": "PASS", "evidence": "two versions"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.807553+00:00", "stage": "Stale update", "result": "PASS", "evidence": "Bengaluru retained"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.807553+00:00", "stage": "Schema drift", "result": "PASS", "evidence": "invalid header isolated"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.812500+00:00", "stage": "Partial publish", "result": "PASS", "evidence": "rollback and retry twice"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.827540+00:00", "stage": "Late correction", "result": "PASS", "evidence": "330 to 320 after two deliveries"}
+{"run": "247df5311eb74a03a7770127f350bce5", "utc": "2026-12-29T16:46:23.827540+00:00", "stage": "Complete", "result": "PASS", "evidence": "6 local drills | 6 SQL reports | dashboard.html"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.782735+00:00", "stage": "original", "result": "BLOCKED", "evidence": "25 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.786606+00:00", "stage": "corrected", "result": "PASS", "evidence": "0 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.789143+00:00", "stage": "Watermark", "result": "PASS", "evidence": "replayed 2 and 3"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.789143+00:00", "stage": "CDC replay", "result": "PASS", "evidence": "two versions"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.789143+00:00", "stage": "Stale update", "result": "PASS", "evidence": "Bengaluru retained"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.789143+00:00", "stage": "Schema drift", "result": "PASS", "evidence": "invalid header isolated"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.789143+00:00", "stage": "Partial publish", "result": "PASS", "evidence": "rollback and retry twice"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.795921+00:00", "stage": "Late correction", "result": "PASS", "evidence": "330 to 320 after two deliveries"}
+{"run": "9a4bdab2a5a7484695f1f970d3e49615", "utc": "2026-12-29T16:49:42.795921+00:00", "stage": "Complete", "result": "PASS", "evidence": "6 local drills | 6 SQL reports | dashboard.html"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.375173+00:00", "stage": "original", "result": "BLOCKED", "evidence": "25 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.386941+00:00", "stage": "corrected", "result": "PASS", "evidence": "0 rejects | 6 counts and 4 amounts reconciled"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.386941+00:00", "stage": "Watermark", "result": "PASS", "evidence": "replayed 2 and 3"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.391725+00:00", "stage": "CDC replay", "result": "PASS", "evidence": "two versions"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.393739+00:00", "stage": "Stale update", "result": "PASS", "evidence": "Bengaluru retained"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.395757+00:00", "stage": "Schema drift", "result": "PASS", "evidence": "invalid header isolated"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.395757+00:00", "stage": "Partial publish", "result": "PASS", "evidence": "rollback and retry twice"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.400053+00:00", "stage": "Late correction", "result": "PASS", "evidence": "330 to 320 after two deliveries"}
+{"run": "a7b08a013f284413936c35fcb7f4158b", "utc": "2026-12-29T16:53:55.415750+00:00", "stage": "Complete", "result": "PASS", "evidence": "6 local drills | 6 SQL reports | dashboard.html"}

@@ -1,0 +1,10 @@
+create table dim_clinics(clinic_id primary key,city);
+insert into dim_clinics values ('C1','Bengaluru'),('C2','Mysuru');
+create table fact_appointments(appointment_id primary key,clinic_id,appointment_datetime,appointment_status,booking_channel);
+insert into fact_appointments values ('A1','C1','2026-04-01','COMPLETED','APP'),('A2','C1','2026-04-01','NO_SHOW','WEB'),('A3','C1','2026-04-02','CANCELLED','APP'),('A4','C2','2026-04-03','COMPLETED','WEB'),('A5','C1','2026-04-04','COMPLETED','APP'),('A6','C2','2026-04-05','COMPLETED','APP');
+create table fact_visits(visit_id primary key,clinic_id,patient_id);
+insert into fact_visits values ('V1','C1','P1'),('V2','C2','P2'),('V3','C1','P1'),('V4','C2','P3');
+create table fact_billing(bill_id primary key,visit_id,bill_date,gross_amount,discount_amount,net_amount);
+insert into fact_billing values ('B1','V1','2026-04-01',120,20,100),('B2','V2','2026-04-03',80,0,80),('B3','V3','2026-04-04',70,10,60),('B4','V4','2026-04-05',90,0,90);
+create table fact_payments(payment_id primary key,bill_id,payment_amount,payment_status);
+insert into fact_payments values ('T1','B1',40,'SUCCESS'),('T2','B1',60,'SUCCESS'),('T3','B2',80,'FAILED'),('T4','B3',20,'SUCCESS'),('T5','B4',100,'SUCCESS');

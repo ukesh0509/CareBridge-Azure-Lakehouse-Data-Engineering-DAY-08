@@ -1,0 +1,7 @@
+day,clinic_id,city,booking_channel,appointments
+2026-04-01,C1,Bengaluru,APP,1
+2026-04-01,C1,Bengaluru,WEB,1
+2026-04-02,C1,Bengaluru,APP,1
+2026-04-03,C2,Mysuru,WEB,1
+2026-04-04,C1,Bengaluru,APP,1
+2026-04-05,C2,Mysuru,APP,1

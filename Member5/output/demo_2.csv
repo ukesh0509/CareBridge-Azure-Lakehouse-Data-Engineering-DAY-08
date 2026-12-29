@@ -1,0 +1,3 @@
+clinic_id,booked,completed_pct,cancelled_pct,no_show_pct
+C1,4,50.0,25.0,25.0
+C2,2,100.0,0.0,0.0
