@@ -1,0 +1,21 @@
+clinic_id,clinic_name,city,region,active_flag
+CL001,Bengaluru Care Centre 1,Bengaluru,Karnataka,true
+CL002,Mysuru Care Centre 1,Mysuru,Karnataka,true
+CL003,Chennai Care Centre 1,Chennai,Tamil Nadu,true
+CL004,Hyderabad Care Centre 1,Hyderabad,Telangana,true
+CL005,Vijayawada Care Centre 1,Vijayawada,Andhra Pradesh,true
+CL006,Tirupati Care Centre 1,Tirupati,Andhra Pradesh,true
+CL007,Kochi Care Centre 1,Kochi,Kerala,true
+CL008,Pune Care Centre 1,Pune,Maharashtra,true
+CL009,Mumbai Care Centre 1,Mumbai,Maharashtra,true
+CL010,Coimbatore Care Centre 1,Coimbatore,Tamil Nadu,true
+CL011,Bengaluru Care Centre 2,Bengaluru,Karnataka,true
+CL012,Mysuru Care Centre 2,Mysuru,Karnataka,true
+CL013,Chennai Care Centre 2,Chennai,Tamil Nadu,true
+CL014,Hyderabad Care Centre 2,Hyderabad,Telangana,true
+CL015,Vijayawada Care Centre 2,Vijayawada,Andhra Pradesh,true
+CL016,Tirupati Care Centre 2,Tirupati,Andhra Pradesh,true
+CL017,Kochi Care Centre 2,Kochi,Kerala,true
+CL018,Pune Care Centre 2,Pune,Maharashtra,true
+CL019,Mumbai Care Centre 2,Mumbai,Maharashtra,false
+CL020,Coimbatore Care Centre 2,Coimbatore,Tamil Nadu,false

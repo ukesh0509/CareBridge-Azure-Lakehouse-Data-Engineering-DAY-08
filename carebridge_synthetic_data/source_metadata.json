@@ -1,0 +1,60 @@
+{
+  "sources": [
+    {
+      "source_name": "patients",
+      "path": "patients.csv",
+      "format": "csv",
+      "load_type": "incremental",
+      "watermark_column": "updated_at",
+      "business_key": "patient_id"
+    },
+    {
+      "source_name": "appointments",
+      "path": "appointments.csv",
+      "format": "csv",
+      "load_type": "incremental",
+      "watermark_column": "updated_at",
+      "business_key": "appointment_id"
+    },
+    {
+      "source_name": "visits",
+      "path": "visits.csv",
+      "format": "csv",
+      "load_type": "incremental",
+      "watermark_column": "visit_datetime",
+      "business_key": "visit_id"
+    },
+    {
+      "source_name": "billing",
+      "path": "billing.csv",
+      "format": "csv",
+      "load_type": "incremental",
+      "watermark_column": "updated_at",
+      "business_key": "bill_id"
+    },
+    {
+      "source_name": "payments",
+      "path": "payments.csv",
+      "format": "csv",
+      "load_type": "incremental",
+      "watermark_column": "payment_datetime",
+      "business_key": "payment_id"
+    },
+    {
+      "source_name": "clinics",
+      "path": "clinics.csv",
+      "format": "csv",
+      "load_type": "full",
+      "watermark_column": null,
+      "business_key": "clinic_id"
+    },
+    {
+      "source_name": "cdc_changes",
+      "path": "cdc_changes.json",
+      "format": "json",
+      "load_type": "cdc",
+      "watermark_column": "source_sequence",
+      "business_key": "business_key"
+    }
+  ]
+}
