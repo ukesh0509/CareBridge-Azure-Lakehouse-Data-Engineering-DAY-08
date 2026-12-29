@@ -1,0 +1,19 @@
+*(6) HashAggregate(keys=[region#1757], functions=[count(1)], output=[region#1757, count#27600L])
++- Exchange hashpartitioning(region#1757, 8), ENSURE_REQUIREMENTS, [plan_id=11783]
+   +- *(5) HashAggregate(keys=[region#1757], functions=[partial_count(1)], output=[region#1757, count#27676L])
+      +- *(5) Project [region#1757]
+         +- *(5) SortMergeJoin [clinic_id#7387], [clinic_id#1754], Inner
+            :- *(2) Sort [clinic_id#7387 ASC NULLS FIRST], false, 0
+            :  +- Exchange hashpartitioning(clinic_id#7387, 8), ENSURE_REQUIREMENTS, [plan_id=11766]
+            :     +- *(1) Filter isnotnull(clinic_id#7387)
+            :        +- InMemoryTableScan [clinic_id#7387], [isnotnull(clinic_id#7387)]
+            :              +- InMemoryRelation [appointment_id#7385, clinic_id#7387], StorageLevel(disk, memory, deserialized, 1 replicas)
+            :                    +- *(1) Project [appointment_id#7385, clinic_id#7387]
+            :                       +- *(1) Scan ExistingRDD[appointment_id#7385,patient_id#7386,clinic_id#7387,appointment_datetime#7388,appointment_status#7389,booking_channel#7390,updated_at#7391,_row_hash#7392,appointment_month#7393,source_batch_id#7394,source_file#7395]
+            +- *(4) Sort [clinic_id#1754 ASC NULLS FIRST], false, 0
+               +- Exchange hashpartitioning(clinic_id#1754, 8), ENSURE_REQUIREMENTS, [plan_id=11774]
+                  +- *(3) Filter isnotnull(clinic_id#1754)
+                     +- InMemoryTableScan [clinic_id#1754, region#1757], [isnotnull(clinic_id#1754)]
+                           +- InMemoryRelation [clinic_id#1754, region#1757], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                 +- *(1) Project [clinic_id#1754, region#1757]
+                                    +- *(1) Scan ExistingRDD[clinic_id#1754,clinic_name#1755,city#1756,region#1757,active_flag#1758,_row_hash#1759,source_batch_id#1760,source_file#1761]

@@ -1,0 +1,8 @@
+dataset,rows,mode
+dim_clinics,12,CREATED
+dim_patients,5000,CREATED
+fact_appointments,15985,CREATED
+fact_visits,11000,CREATED
+fact_billing,6000,CREATED
+fact_payments,6000,CREATED
+billing_reconciliation,6000,CREATED

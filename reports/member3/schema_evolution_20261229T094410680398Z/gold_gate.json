@@ -1,0 +1,9 @@
+{
+  "batch_id": "schema_evolution",
+  "critical_rejects": 0,
+  "count_and_money_reconciled": true,
+  "status": "PASS",
+  "gold_path": "/results/lakehouse/curated/gold/schema_evolution",
+  "net_revenue": "23918612.80",
+  "successful_payments": "19747987.12"
+}

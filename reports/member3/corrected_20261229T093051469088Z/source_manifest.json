@@ -1,0 +1,90 @@
+{
+  "clinics": {
+    "file": "clinics.csv",
+    "rows": 12,
+    "sha256": "e35335bf53dfd68ba8acd5e104bc6481d03f4beed475f107fdcd9740be48da6c",
+    "columns": [
+      "clinic_id",
+      "clinic_name",
+      "city",
+      "region",
+      "active_flag"
+    ],
+    "ignored_optional_columns": []
+  },
+  "patients": {
+    "file": "patients.csv",
+    "rows": 5100,
+    "sha256": "9b5ba8b3d232ab367725b784eee98c5ad39712826473bdacbe34565460b95331",
+    "columns": [
+      "patient_id",
+      "full_name",
+      "date_of_birth",
+      "city",
+      "registration_date",
+      "source_system",
+      "updated_at"
+    ],
+    "ignored_optional_columns": []
+  },
+  "appointments": {
+    "file": "appointments.csv",
+    "rows": 16285,
+    "sha256": "0035b36bae489479dc1afa696ba800def32b16e76c276d0724a7ba8b3c6d2378",
+    "columns": [
+      "appointment_id",
+      "patient_id",
+      "clinic_id",
+      "appointment_datetime",
+      "appointment_status",
+      "booking_channel",
+      "updated_at"
+    ],
+    "ignored_optional_columns": []
+  },
+  "visits": {
+    "file": "visits.csv",
+    "rows": 11000,
+    "sha256": "be3d8ae7927c5589a1e8e54f4c166aa4cb5b5fc811be88d3610c848967113b9e",
+    "columns": [
+      "visit_id",
+      "appointment_id",
+      "patient_id",
+      "clinic_id",
+      "visit_datetime",
+      "visit_type",
+      "visit_status"
+    ],
+    "ignored_optional_columns": []
+  },
+  "billing": {
+    "file": "billing.csv",
+    "rows": 6150,
+    "sha256": "0d3528c18eadbf9d2f37f27f5232cf522d4f346e2504ef34a8b3462e84e955a0",
+    "columns": [
+      "bill_id",
+      "visit_id",
+      "bill_date",
+      "gross_amount",
+      "discount_amount",
+      "net_amount",
+      "bill_status",
+      "updated_at"
+    ],
+    "ignored_optional_columns": []
+  },
+  "payments": {
+    "file": "payments.csv",
+    "rows": 6000,
+    "sha256": "8fd24aa235a166097b434eb750c3376f60a94904de3dbb5864092ece985e7fa2",
+    "columns": [
+      "payment_id",
+      "bill_id",
+      "payment_datetime",
+      "payment_amount",
+      "payment_status",
+      "payment_reference"
+    ],
+    "ignored_optional_columns": []
+  }
+}

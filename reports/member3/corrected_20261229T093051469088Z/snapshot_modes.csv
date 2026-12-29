@@ -1,0 +1,13 @@
+dataset,layer,mode
+clinics,bronze,CREATED
+clinics,silver,CREATED
+patients,bronze,CREATED
+patients,silver,CREATED
+appointments,bronze,CREATED
+appointments,silver,CREATED
+visits,bronze,CREATED
+visits,silver,CREATED
+billing,bronze,CREATED
+billing,silver,CREATED
+payments,bronze,CREATED
+payments,silver,CREATED
