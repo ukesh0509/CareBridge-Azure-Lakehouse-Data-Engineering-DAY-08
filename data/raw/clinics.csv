@@ -1,0 +1,13 @@
+clinic_id,clinic_name,city,region,active_flag
+CLN-001,CareBridge Indiranagar,Bengaluru,South,Y
+CLN-002,CareBridge Whitefield,Bengaluru,South,Y
+CLN-003,CareBridge Jubilee Hills,Hyderabad,South,Y
+CLN-004,CareBridge Adyar,Chennai,South,Y
+CLN-005,CareBridge Bandra,Mumbai,West,Y
+CLN-006,CareBridge Kothrud,Pune,West,Y
+CLN-007,CareBridge Navrangpura,Ahmedabad,West,Y
+CLN-008,CareBridge Saket,Delhi,North,Y
+CLN-009,CareBridge Malviya Nagar,Jaipur,North,Y
+CLN-010,CareBridge Salt Lake,Kolkata,East,Y
+CLN-011,CareBridge Saheed Nagar,Bhubaneswar,East,Y
+CLN-012,CareBridge Legacy Annex,Delhi,North,N
